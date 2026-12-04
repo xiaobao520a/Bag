@@ -1,0 +1,65 @@
+{
+  "1": {
+    "id": 1,
+    "name": "破旧铁剑",
+    "icon": "1",
+    "type": "Equip",
+    "equipType": "Weapon",
+    "price": 80,
+    "tips": "基础武器，适合新手冒险者使用。"
+  },
+  "2": {
+    "id": 2,
+    "name": "青铜短刃",
+    "icon": "2",
+    "type": "Equip",
+    "equipType": "Weapon",
+    "price": 120,
+    "tips": "轻巧锋利的短刃，适合快速攻击。"
+  },
+  "3": {
+    "id": 3,
+    "name": "生命药水",
+    "icon": "6_31100006",
+    "type": "Normal",
+    "equipType": "None",
+    "price": 30,
+    "tips": "使用后恢复角色生命值。"
+  },
+  "4": {
+    "id": 4,
+    "name": "应急药瓶",
+    "icon": "6_31100006",
+    "type": "Normal",
+    "equipType": "None",
+    "price": 45,
+    "tips": "战斗中使用，快速补充少量能量。"
+  },
+  "5": {
+    "id": 5,
+    "name": "英雄碎片",
+    "icon": "23_11100001",
+    "type": "Fragment",
+    "equipType": "None",
+    "price": 100,
+    "tips": "收集后可用于合成英雄。"
+  },
+  "6": {
+    "id": 6,
+    "name": "星辉碎片",
+    "icon": "zhujiemian_25",
+    "type": "Fragment",
+    "equipType": "None",
+    "price": 180,
+    "tips": "用于英雄升星的稀有碎片。"
+  },
+  "7": {
+    "id": 7,
+    "name": "皮革盔甲",
+    "icon": "2",
+    "type": "Equip",
+    "equipType": "Clothes",
+    "price": 150,
+    "tips": "轻便的皮革盔甲，可以装备在衣服槽。"
+  }
+}
