@@ -1,5 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
+using DG.Tweening;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -20,6 +22,10 @@ public class BagPanel : BasePanel
     private Toggle togEquip; //装备tog
     private Toggle togFragment; //碎片tog
 
+    //CanvasGroup
+    private CanvasGroup canvasGroup; //面板的CanvasGroup
+    private Vector3 originalScale; //面板原本的Scale
+
     private E_BagType nowType; //现在背包的页签状态
 
     [SerializeField] private Transform contentTrans; //itemCell具体道具格子挂载的父对象
@@ -31,6 +37,12 @@ public class BagPanel : BasePanel
     {
         base.Init();
 
+        canvasGroup=this.GetComponent<CanvasGroup>();
+        if(canvasGroup==null) 
+        canvasGroup=this.AddComponent<CanvasGroup>();
+
+        originalScale=this.transform.localScale;
+
         btnClose=GetControl<Button>("btnClose");
 
         togItem=GetControl<Toggle>("togItem");
@@ -41,6 +53,14 @@ public class BagPanel : BasePanel
 
     }
 
+    //清除所有DoTween动画
+    private void OnDisable()
+    {
+        transform.DOKill();
+        canvasGroup?.DOKill();
+    }
+
+    
     public override void Show()
     {
         //添加装备修改后的监听 因为装备修改了背包的物品也得跟着改
@@ -48,6 +68,8 @@ public class BagPanel : BasePanel
 
         //根据当前背包页签 初始化道具内容
         ChangeBag(nowType,true);
+
+        PlayOpenAnimation(); //开启DoTween动画
     }
 
     public override void Hide()
@@ -171,5 +193,30 @@ public class BagPanel : BasePanel
                 itemList.Add(itemCell);
             },true);
         }
+    }
+
+    private void PlayOpenAnimation()
+    {
+       //先停止上次可能还没结束的动画
+       transform.DOKill();
+       canvasGroup.DOKill();
+
+       //重置状态
+       canvasGroup.alpha=0;
+       canvasGroup.interactable=false;
+       canvasGroup.blocksRaycasts=false;
+
+       transform.localScale=originalScale*0.95f;
+
+        //淡入
+        canvasGroup.DOFade(1f, 0.25f).SetEase(Ease.OutQuad).OnComplete(() =>
+        {
+            canvasGroup.interactable = true;
+            canvasGroup.blocksRaycasts = true;
+        });
+
+        //放大回正常大小
+        transform.DOScale(originalScale,0.25f).SetEase(Ease.OutBack);
+       
     }
 }

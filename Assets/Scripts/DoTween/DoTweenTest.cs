@@ -8,12 +8,7 @@ public class DoTweenTest : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        transform.DOScale(1.2f,0.5f).SetEase(Ease.OutBack);
+       transform.DOScale(1.2f,0.3f).SetLoops(-1,LoopType.Yoyo).SetEase(Ease.OutBack);
     }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
+   
 }

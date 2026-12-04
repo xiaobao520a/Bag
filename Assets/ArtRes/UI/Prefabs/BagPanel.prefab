@@ -176,6 +176,7 @@ GameObject:
   - component: {fileID: 224643252323702960}
   - component: {fileID: 222200279147963606}
   - component: {fileID: 2146365705088517184}
+  - component: {fileID: 1817220774018029879}
   m_Layer: 5
   m_Name: BagPanel
   m_TagString: Untagged
@@ -233,6 +234,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   contentTrans: {fileID: 224725879835862442}
+--- !u!225 &1817220774018029879
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1174008412119562}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &1246482646452032
 GameObject:
   m_ObjectHideFlags: 0
